@@ -1,0 +1,22 @@
+packages:
+  "framer-motion": "For page transitions, smooth section animations, and premium micro-interactions"
+  "react-dropzone": "For handling file drag-and-drop on the landing page"
+  "@dnd-kit/core": "For drag-and-drop section reordering in the editor sidebar"
+  "@dnd-kit/sortable": "Sortable list preset for dnd-kit"
+  "@dnd-kit/utilities": "Utilities for dnd-kit"
+  "date-fns": "For formatting creation dates on the sites list"
+  "clsx": "Utility for conditionally joining classNames"
+  "tailwind-merge": "Utility for merging tailwind classes safely"
+
+images:
+  - path: "artifacts/site-generator/public/images/hero-bg.png"
+    description: "Abstract gradient mesh background in deep indigo and slate with soft light leaks, very minimal and premium, suitable for a dark modern website background"
+    aspect_ratio: "16:9"
+  - path: "artifacts/site-generator/public/images/empty-sites.png"
+    description: "A beautiful, abstract 3D illustration of web browser windows floating in space, minimalist, clean, slate and indigo colors"
+    aspect_ratio: "1:1"
+
+notes:
+  - "The app uses a custom SSE parser for POST endpoints because Orval doesn't generate streaming hooks correctly."
+  - "The AI generator returns partial JSON chunks via SSE. We buffer them and parse the final JSON when done."
+  - "User uploaded files are read via FileReader client-side and sent as base64 or text depending on the type."
