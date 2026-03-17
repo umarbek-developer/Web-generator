@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AI Website Generator"
+version = "1.0.0"
+id = "artifacts/site-generator"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 21107
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/site-generator run dev"
+
+[services.env]
+PORT = "21107"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/site-generator", "run", "build"]
+publicDir = "artifacts/site-generator/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"

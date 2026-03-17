@@ -1,0 +1,258 @@
+You are a senior full-stack AI engineer.
+
+Build a FULL production-ready web application that generates a website automatically from an uploaded file using AI.
+
+Tech Stack Requirements:
+- Backend: Django (Python)
+- Frontend: HTML, CSS, JavaScript
+- AI: Gemini API or OpenAI compatible API
+- File parsing: python-docx, PyPDF2, markdown
+- Styling: TailwindCSS or Bootstrap
+- Database: SQLite (default Django)
+
+Project Goal:
+Create a web platform where users upload a document (DOCX, PDF, TXT, Markdown).  
+The system analyzes the content using AI and automatically generates a multi-page website.
+
+------------------------------------------------
+
+Main Features
+
+1️⃣ User Interface
+
+Homepage with:
+- Upload file area (drag & drop)
+- File type support:
+  - .docx
+  - .pdf
+  - .txt
+  - .md
+
+Buttons:
+- Upload
+- Generate Website
+- Preview
+- Download
+
+Progress bar showing generation status.
+
+------------------------------------------------
+
+2️⃣ AI Processing
+
+When a user uploads a file:
+
+Step 1:
+Extract text from the file.
+
+Step 2:
+Send the text to AI with prompt:
+
+"Analyze this document and convert it into a structured website with sections, navigation menu, headings, paragraphs, images if needed."
+
+Step 3:
+AI returns structured JSON like:
+
+{
+  "title": "Portfolio Website",
+  "pages": [
+    {
+      "name": "Home",
+      "sections": [
+        {"type":"hero","title":"Welcome"},
+        {"type":"text","content":"..."}
+      ]
+    }
+  ]
+}
+
+------------------------------------------------
+
+3️⃣ Website Generator
+
+Create Django templates automatically.
+
+Generated pages example:
+
+/generated_site/
+    index.html
+    about.html
+    contact.html
+    services.html
+
+Each page must include:
+- navbar
+- sections
+- responsive layout
+
+------------------------------------------------
+
+4️⃣ Visual Builder Controls
+
+After generation user can:
+
+- Edit text
+- Add sections
+- Delete sections
+- Change theme
+- Change colors
+- Change layout
+
+Use simple JS editor controls.
+
+------------------------------------------------
+
+5️⃣ Smart AI Controls
+
+Add an AI assistant panel:
+
+Features:
+
+User can type:
+- "Add a contact section"
+- "Make website more modern"
+- "Add services page"
+
+AI updates the website structure.
+
+------------------------------------------------
+
+6️⃣ Preview System
+
+Preview generated website inside iframe.
+
+Buttons:
+- Edit
+- Regenerate
+- Download ZIP
+
+------------------------------------------------
+
+7️⃣ Export
+
+User can download generated website as:
+
+- Static HTML package
+- Django template project
+- ZIP file
+
+------------------------------------------------
+
+8️⃣ Django Backend Structure
+
+Project structure:
+
+ai_site_builder/
+    manage.py
+    builder/
+        models.py
+        views.py
+        urls.py
+        ai_engine.py
+        file_parser.py
+        generator.py
+    templates/
+    static/
+    media/
+
+------------------------------------------------
+
+9️⃣ Backend Logic
+
+views.py:
+
+Upload file
+Parse file
+Send to AI
+Generate website
+Save pages
+Render preview
+
+------------------------------------------------
+
+10️⃣ AI Engine
+
+ai_engine.py
+
+Functions:
+
+analyze_document(text)
+
+generate_site_structure(text)
+
+update_site_with_prompt(user_prompt)
+
+------------------------------------------------
+
+11️⃣ File Parsing
+
+file_parser.py must support:
+
+DOCX
+PDF
+TXT
+Markdown
+
+------------------------------------------------
+
+12️⃣ Security
+
+Add:
+
+- file validation
+- size limit
+- safe storage
+- sanitize HTML
+
+------------------------------------------------
+
+13️⃣ Extra Smart Features
+
+Add optional features:
+
+- auto generate images using AI
+- SEO meta tags
+- sitemap.xml
+- responsive mobile layout
+- dark mode
+
+------------------------------------------------
+
+14️⃣ UI Design
+
+Modern UI like:
+
+- Webflow
+- Framer
+- Wix
+
+------------------------------------------------
+
+15️⃣ Final Result
+
+User workflow:
+
+1 Upload file  
+2 Click Generate  
+3 AI analyzes content  
+4 Website generated  
+5 User edits with controls  
+6 Download website
+
+------------------------------------------------
+
+Generate COMPLETE code including:
+
+- Django project
+- templates
+- models
+- views
+- AI integration
+- JS editor
+- file parsing
+
+The project must run with:
+
+python manage.py runserver
+
+and include requirements.txt
